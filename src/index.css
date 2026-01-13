@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-healing-green: #F0F7F4;
+  --color-healing-blue: #EEF2FF;
+  --color-accent-sage: #6B9080;
+  
+  --font-serif: "Noto Serif SC", serif;
+  --font-art: "Zhi Mang Xing", cursive;
+  
+  --animate-gradient: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* 隐藏滚动条但保留功能 */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* 新增：宇宙翱翔背景动画 */
+@keyframes mesh-gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .animate-mesh {
+    /* 使用四种相近的治愈系颜色进行平滑过渡 */
+    background: linear-gradient(
+      -45deg, 
+      #c4d7e7, /* 浅蓝 */
+      #e0eaf2, /* 亮灰蓝 */
+      #f2e6e6, /* 浅粉紫 */
+      #dbe8e8  /* 浅绿蓝 */
+    );
+    background-size: 400% 400%;
+    animation: mesh-gradient 20s ease infinite;
+  }
+  
+  /* 确保背景层不遮挡内容 */
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* 星星闪烁动画 */
+  @keyframes twinkle {
+    0%, 100% { 
+      opacity: 0.1; 
+      transform: scale(0.6); 
+    }
+    50% { 
+      opacity: 0.9; 
+      transform: scale(1.5); /* 放大一点才看得见 */
+    }
+  }
+  
+  /* 强制给星星一个发光效果 */
+  .star-glow {
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+  }
+
+  /* 玻璃拟态卡片 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 1.5rem;
+}
+
+/* 按钮悬停动画 */
+.btn-hover {
+  transition: all 0.3s ease;
+}
+.btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(129, 199, 132, 0.2);
+}
+
+/* 添加在文件末尾 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
