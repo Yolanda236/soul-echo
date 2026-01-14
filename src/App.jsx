@@ -90,10 +90,7 @@ const [isLoginMode, setIsLoginMode] = useState(true);
     }
   }, [messages, isLoading, activeTab]);
 
-  // 心情持久化
-  useEffect(() => {
-    localStorage.setItem('soul-echo-logs', JSON.stringify(moodLogs));
-  }, [moodLogs]);
+ 
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -116,7 +113,25 @@ const [isLoginMode, setIsLoginMode] = useState(true);
     if (moodLogs.length >= 7) {
       const reset = window.confirm("本周 7 天心迹分析已完成。点击确定将开启新一轮的记录。");
       if (reset) {
-        return;
+        // 1. 执行数据库删除操作：删除该用户的所有心情记录
+        const { error: deleteError } = await supabase
+          .from('mood_logs')
+          .delete()
+          .eq('user_id', user.id);
+  
+        if (deleteError) {
+          alert("重置记录失败: " + deleteError.message);
+          return;
+        }
+        
+        // 2. 清空本地状态，让 UI 立即变为空白
+        setMoodLogs([]); 
+        
+        // 3. 提示用户可以开始新记录了（或者直接继续执行下面的保存代码）
+        alert("旧记录已清空，请重新点击存入今日心情。");
+        return; 
+      } else {
+        return; // 用户点取消，则不保存
       }
     }
     const weights = { '🌈': 90, '☀️': 75, '☁️': 55, '🌧️': 35, '⚡': 20 };
